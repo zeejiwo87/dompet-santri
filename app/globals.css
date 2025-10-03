@@ -1,17 +1,29 @@
+/* Tailwind v4: cukup satu import */
 @import "tailwindcss";
 
+/* --------- Theme & warna dasar --------- */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #ffffff;
+
+  /* —— Palet brand hijau muda (CSS variables, bukan @theme) —— */
+  --brand-50:  #f2fbf6;
+  --brand-100: #e6f7ec;
+  --brand-200: #c8f0d6;
+  --brand-300: #a9e8c0;
+  --brand-400: #8be1aa;
+  --brand-500: #6cd994; /* utama */
+  --brand-600: #4fbe79;
+  --brand-700: #3f9a63;
+  --brand-800: #2f744b;
+  --brand-900: #23583a;
+
+  /* font var (opsional, jika pakai next/font geist) */
+  --font-sans: var(--font-geist-sans, Arial, Helvetica, sans-serif);
+  --font-mono: var(--font-geist-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
+/* Mode gelap opsional */
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
@@ -19,8 +31,49 @@
   }
 }
 
+/* --------- Base element --------- */
+html, body { height: 100%; }
+
 body {
-  background: var(--background);
+  background: linear-gradient(
+    180deg,
+    rgb(var(--bg-start)) 0%,
+    rgb(var(--bg-end)) 100%
+  );
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
 }
+
+/* --------- Utilities kustom (tanpa @apply) --------- */
+.card {
+  /* kartu transparan lembut + border brand */
+  background: rgba(255, 255, 255, 0.8);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--brand-200);
+  border-radius: 1rem;            /* ~ rounded-2xl */
+  padding: 1.5rem;                /* ~ p-6 */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); /* ~ shadow-lg */
+  transition: transform .15s ease;
+}
+.card:hover { transform: translateY(-2px); }
+.card:focus-visible {
+  outline: 3px solid var(--brand-400);
+  outline-offset: 2px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;          /* rounded-full */
+  padding: .5rem 1rem;            /* px-4 py-2 */
+  font-weight: 600;               /* font-medium/semibold */
+  background: var(--brand-500);
+  color: #fff;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+.btn:hover  { background: var(--brand-600); }
+.btn:active { background: var(--brand-700); }
